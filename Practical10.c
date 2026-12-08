@@ -1,36 +1,62 @@
+
 #include <stdio.h>
-#include <math.h>
 
 int main()
 {
-    float u, a, t, b, c, p;
-    float V, S, T, H;
+    int marks;
+    char grade;
 
-    
-    printf("Enter values of u, a and t: ");
-    scanf("%f %f %f", &u, &a, &t);
+    printf("Enter your marks (0-100): ");
+    scanf("%d", &marks);
 
-    printf("Enter values of b and c: ");
-    scanf("%f %f", &b, &c);
+    if (marks < 0 || marks > 100)
+    {
+        printf("Invalid marks!");
+    }
+    else
+    {
+        if (marks >= 90)
+            grade = 'A';
+        else if (marks >= 80)
+            grade = 'B';
+        else if (marks >= 70)
+            grade = 'C';
+        else if (marks >= 60)
+            grade = 'D';
+        else if (marks >= 40)
+            grade = 'E';
+        else
+            grade = 'F';
 
-    printf("Enter value of p: ");
-    scanf("%f", &p);
+        printf("Your Grade is: %c\n", grade);
 
-    
-    V = u + a * t;
+        switch (grade)
+        {
+            case 'A':
+                printf("Excellent!");
+                break;
 
-    S = u * t + 0.5 * a * t * t;
+            case 'B':
+                printf("Very Good!");
+                break;
 
-    T = 2 * a + sqrt(b) + 9 * c;
+            case 'C':
+                printf("Good!");
+                break;
 
-    H = sqrt(b * b + p * p);
+            case 'D':
+                printf("Average!");
+                break;
 
-   
-    printf("\nResults:\n");
-    printf("V = %.2f\n", V);
-    printf("S = %.2f\n", S);
-    printf("T = %.2f\n", T);
-    printf("H = %.2f\n", H);
+            case 'E':
+                printf("Pass!");
+                break;
+
+            case 'F':
+                printf("Fail!");
+                break;
+        }
+    }
 
     return 0;
 }
